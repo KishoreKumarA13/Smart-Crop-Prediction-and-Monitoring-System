@@ -105,30 +105,6 @@ The web application is intended to present the monitored parameters and crop pre
 
 ![Web Application Output](images/webapp-output.png)
 
-## 📁 Repository Structure
-
-```text
-Smart-Crop-Prediction-and-Monitoring-System/
-│
-├── README.md
-├── .gitignore
-│
-├── docs/
-│   └── README.md
-│
-└── images/
-    ├── system-architecture.png
-    ├── experimental-setup.png
-    ├── soil-sensor.png
-    ├── esp32-pinout.png
-    ├── esp32-gpio-pinout.png
-    ├── esp32-adc-pinout.png
-    ├── arduino-uno.png
-    ├── rs485-to-ttl-converter.png
-    ├── firebase-realtime-database.png
-    └── webapp-output.png
-```
-
 ## 🚧 Project Status
 
 This is an ongoing project. The repository currently documents the available hardware setup, communication architecture, cloud database integration, and application output.
