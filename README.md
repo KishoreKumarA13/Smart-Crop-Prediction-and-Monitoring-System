@@ -1,133 +1,68 @@
-# Smart Crop Prediction and Monitoring System 🌱
+# Smart Crop Prediction and Monitoring System
 
-> **Project Status: Ongoing 🚧**
+**Project status: Ongoing**
 
-An IoT-based smart agriculture project focused on monitoring soil and environmental parameters and using the collected data for crop prediction.
+An IoT soil monitoring prototype with a planned crop prediction stage. This repository currently documents the hardware setup and system concept; it does not include firmware, dashboard source, a dataset, an ML model, or validated prediction results.
 
-## 📌 Project Overview
+## System overview
 
-This project integrates soil sensing, embedded systems, cloud connectivity, and machine learning for smart agriculture applications.
+The documented data path is a 7-in-1 soil sensor over RS485/Modbus, an RS485-to-TTL interface, Arduino UNO, ESP32 Wi-Fi connection, and Firebase Realtime Database. A web dashboard and crop prediction stage are shown as downstream functions. Without the source files, this diagram describes the intended architecture and does not prove that each stage is operational.
 
-The current system architecture uses a **7-in-1 soil sensor** to acquire agricultural parameters. The sensor communicates through **RS485**, which is interfaced through an **RS485-to-TTL converter** with an **Arduino UNO**. The Arduino communicates with an **ESP32**, and the ESP32 provides wireless connectivity to **Firebase Realtime Database**.
+![System data flow](images/system-architecture.svg)
 
-The collected parameters are intended to support a machine-learning-based crop prediction workflow, with results displayed through a web application.
+## Hardware setup
 
-## 🏗️ System Architecture
+![Experimental setup](images/experimental-setup.png)
 
-![System Architecture](images/system-architecture.png)
+The setup photo is the project-specific hardware evidence. Component and pinout reference pictures are omitted from the README.
 
-## 🔄 Current Workflow
+### UART voltage levels
 
-```text
-7-in-1 Soil Sensor
-        │
-        │ RS485
-        ▼
-RS485-to-TTL Converter
-        │
-        ▼
-Arduino UNO
-        │
-        │ UART
-        ▼
-ESP32
-        │
-        │ Wi-Fi
-        ▼
-Firebase Realtime Database
-        │
-        ├──► Web Application / Dashboard
-        │
-        └──► Crop Prediction Workflow
-```
+An Arduino UNO uses 5 V logic and ESP32 GPIO is 3.3 V. If the UNO TX line drives an ESP32 RX pin, use a voltage divider or level shifter. The published setup image does not clearly establish the UART level conversion; confirm and document the actual wiring before operating the connection.
 
-## 🔧 Hardware Used
+The current design places the UNO between the Modbus sensor and the ESP32. The repository does not document why the UNO is needed; an ESP32 with a suitable RS485 transceiver could potentially handle both sensor polling and Wi-Fi.
 
-- 7-in-1 Soil Sensor
-- RS485-to-TTL Converter
-- Arduino UNO
-- ESP32
-- Breadboard
-- 12 V Power Supply
-- Jumper Wires
+## Sensor fields and data meaning
 
-## 📊 Parameters Considered
+The 7-in-1 sensor reports soil moisture, soil temperature, electrical conductivity (EC), pH, nitrogen (N), phosphorus (P), and potassium (K). It does not measure rainfall.
 
-The project currently focuses on the following parameters:
+- Use **soil moisture** for the probe’s moisture reading. Do not label it as atmospheric relative humidity or substitute it for an air-humidity feature without a documented conversion and model justification.
+- The rainfall value shown in the dashboard capture has no documented source in this repository. It is not a reading from the 7-in-1 sensor.
+- If a crop model expects different units or features, document the source, units, and any transformation for each input.
 
-- Nitrogen (N)
-- Phosphorus (P)
-- Potassium (K)
-- pH
-- Soil Temperature
-- Soil Humidity
-- Rainfall
+## Communication and data format
 
-## 🧪 Experimental Setup
+The repository does not include the firmware or protocol configuration needed to reproduce the data path. These details are therefore not specified here:
 
-![Experimental Setup](images/experimental-setup.png)
+- Modbus baud rate, parity, slave address, function codes, register addresses, scaling, and units
+- Arduino-to-ESP32 UART baud rate, pin mapping, and level shifting
+- Firebase path/schema, update cadence, and access rules
 
-## 🌱 7-in-1 Soil Sensor
+Do not commit Wi-Fi passwords, service account credentials, or other privileged secrets. Firebase database rules have not been audited as part of this repository review; verify them in the Firebase console and restrict read/write access to authorized users/devices.
 
-![Soil Sensor](images/soil-sensor.png)
+## Current implementation evidence
 
-## 🔌 Arduino UNO
+| Stage | Evidence in this repository | Status |
+|---|---|---|
+| Hardware setup | Experimental setup photo | Partial; no reproducible wiring details |
+| Sensor/Modbus reading | No sketch, register map, or sample log | Not reproducible from this repository |
+| Firebase upload | Database screenshot | Screenshot only; firmware and rules are unavailable here |
+| Web dashboard | Output screenshot | Screenshot only; values do not match the database capture |
+| Crop prediction | No notebook, dataset, model, or evaluation | Not demonstrated |
 
-![Arduino UNO](images/arduino-uno.png)
+The Firebase and dashboard screenshots show different values, so they are not presented here as one matching test. No model accuracy or prediction result is claimed.
 
-## 📡 RS485-to-TTL Interface
+## Limitations and future work
 
-![RS485-to-TTL Converter](images/rs485-to-ttl-converter.png)
+- Publish the Arduino and ESP32 source, dashboard source, and a small sample CSV with sensitive credentials excluded.
+- Add the Modbus register map, units/scaling, serial settings, and Firebase schema.
+- Reconcile the dashboard fields with sensor data; document the rainfall source and rename “Humidity” to “Soil moisture” when that is the actual input.
+- Publish the model notebook, dataset source, train/test method, evaluation metrics, and reproducible results before claiming crop prediction performance.
+- Add a matching, timestamped sensor/database/dashboard demonstration and a short video.
+- Explore LoRa communication, alerts, and fertilizer recommendations after the current data path is reproducible.
 
-## 📶 ESP32 Reference
+## Author
 
-### ESP32 Pinout
-
-![ESP32 Pinout](images/esp32-pinout.png)
-
-### ESP32 GPIO Pinout
-
-![ESP32 GPIO Pinout](images/esp32-gpio-pinout.png)
-
-### ESP32 ADC Pinout
-
-![ESP32 ADC Pinout](images/esp32-adc-pinout.png)
-
-## 🔥 Firebase Realtime Database
-
-The ESP32 provides wireless connectivity for transferring project data to Firebase Realtime Database.
-
-![Firebase Realtime Database](images/firebase-realtime-database.png)
-
-## 🖥️ Web Application Output
-
-The web application is intended to present the monitored parameters and crop prediction result.
-
-![Web Application Output](images/webapp-output.png)
-
-## 🚧 Project Status
-
-This is an ongoing project. The repository currently documents the available hardware setup, communication architecture, cloud database integration, and application output.
-
-Source code and additional modules will be added as development progresses.
-
-## 🚀 Planned Enhancements
-
-- Long-range LoRa communication
-- Remote monitoring
-- Fertilizer recommendation
-- Improved crop prediction workflow
-- Additional sensor integration
-- Real-time alerts
-- Further web application improvements
-
-## 👨‍💻 Author
-
-**Kishore Kumar**
-
+Kishore Kumar  
 Final-Year Electronics and Instrumentation Engineering  
 Madras Institute of Technology, Anna University
-
----
-
-⭐ If you find this project interesting, consider starring the repository.
