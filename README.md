@@ -46,11 +46,15 @@ Do not commit Wi-Fi passwords, service account credentials, or other privileged 
 |---|---|---|
 | Hardware setup | Experimental setup photo | Partial; no reproducible wiring details |
 | Sensor/Modbus reading | No sketch, register map, or sample log | Not reproducible from this repository |
-| Firebase upload | Database screenshot | Screenshot only; firmware and rules are unavailable here |
-| Web dashboard | Output screenshot | Screenshot only; values do not match the database capture |
+| Firebase upload | Database screenshot exists in the repo; rules are not audited | Upload not independently verified |
+| Web dashboard | Output screenshot (shown below) | Separate capture; values do not match the database screenshot |
 | Crop prediction | No notebook, dataset, model, or evaluation | Not demonstrated |
 
-The Firebase and dashboard screenshots show different values, so they are not presented here as one matching test. No model accuracy or prediction result is claimed.
+The dashboard and database captures are from different test runs and are not presented as one matching test. No model accuracy or prediction result is claimed.
+
+![Web dashboard output](images/webapp-output.png)
+
+*Dashboard capture from a separate test run; its values do not match the database screenshot.*
 
 ## Limitations and future work
 
