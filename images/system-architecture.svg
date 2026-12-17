@@ -5,20 +5,22 @@
 <rect class="bg" width="1280" height="680"/>
 <text class="title" x="40" y="48">Smart Crop Monitoring — Intended Data Flow</text>
 <text class="sub" x="40" y="78">The firmware, dashboard source and ML implementation are not included in this repository.</text>
-<rect class="box" x="35" y="160" width="190" height="150"/><text class="h" x="55" y="195">7-in-1 soil sensor</text><text class="t" x="55" y="225">Soil moisture · temperature</text><text class="t" x="55" y="251">EC · pH · N · P · K</text><text class="tag" x="55" y="282">Rainfall is not measured</text>
+<rect class="box" x="35" y="160" width="190" height="150"/><text class="h" x="55" y="195">7-in-1 soil sensor</text><text class="t" x="55" y="225">Soil moisture · soil temp.</text><text class="t" x="55" y="251">EC · pH · N · P · K</text><text class="tag" x="55" y="282">Rainfall is not measured</text>
 <rect class="box" x="275" y="160" width="190" height="150"/><text class="h" x="295" y="195">RS485 interface</text><text class="t" x="295" y="225">RS485-to-TTL converter</text><text class="tag" x="295" y="256">Modbus settings not</text><text class="tag" x="295" y="278">published in the repo</text>
 <rect class="box" x="515" y="160" width="190" height="150"/><text class="h" x="535" y="195">Arduino UNO</text><text class="t" x="535" y="225">Intended sensor polling</text><text class="tag" x="535" y="256">Sketch not published</text>
 <rect class="box" x="755" y="160" width="190" height="150"/><text class="h" x="775" y="195">ESP32</text><text class="t" x="775" y="225">Intended Wi-Fi upload</text><text class="tag" x="775" y="256">Firmware not published</text>
-<rect class="box" x="995" y="160" width="230" height="150"/><text class="h" x="1015" y="195">Firebase Realtime DB</text><text class="t" x="1015" y="225">Database screenshot exists</text><text class="tag" x="1015" y="256">Rules not audited here</text>
-<path class="line" d="M225 235 H267"/><text class="tag" x="225" y="215">RS485</text>
-<path class="line" d="M465 235 H507"/><text class="tag" x="467" y="215">TTL serial</text>
-<path class="line" d="M705 235 H747"/><text class="tag" x="708" y="215">UART</text>
-<path class="line" d="M945 235 H987"/><text class="tag" x="947" y="215">Wi-Fi</text>
+<rect class="box" x="995" y="160" width="230" height="150"/><text class="h" x="1015" y="195">Firebase DB</text><text class="t" x="1015" y="225">Realtime Database</text><text class="tag" x="1015" y="256">Rules not audited here</text>
+<path class="line" d="M225 235 H267"/><text class="tag" x="246" y="215" text-anchor="middle" style="font-size:11px">RS485</text>
+<path class="line" d="M465 235 H507"/><text class="tag" x="486" y="215" text-anchor="middle" style="font-size:11px">TTL</text>
+<path class="line" d="M705 235 H747"/><text class="tag" x="726" y="215" text-anchor="middle" style="font-size:11px">UART</text>
+<path class="line" d="M945 235 H987"/><text class="tag" x="966" y="215" text-anchor="middle" style="font-size:11px">Wi-Fi</text>
 <rect x="620" y="325" width="370" height="70" rx="12" fill="#fff4e8" stroke="#dc9b52"/><text class="note" x="805" y="353" text-anchor="middle">UNO TX is 5 V; ESP32 RX is 3.3 V.</text><text class="note" x="805" y="376" text-anchor="middle">Verify level shifting before connecting.</text>
 <path class="branch" d="M1110 310 V420 H865 V445"/><path class="line" d="M865 420 V438"/>
 <path class="branch" d="M1110 420 H1110"/><path class="line" d="M1110 420 V438"/>
-<rect class="box" x="765" y="445" width="200" height="105"/><text class="h" x="790" y="485">Web dashboard</text><text class="tag" x="790" y="515">Screenshot only; source absent</text>
+<rect class="box" x="765" y="445" width="200" height="105"/><text class="h" x="790" y="485">Web dashboard</text><text class="tag" x="790" y="515">Source not published</text>
 <rect class="planned" x="1000" y="445" width="225" height="105"/><text class="h" x="1025" y="485">Crop prediction</text><text class="tag" x="1025" y="515">Planned; no model/results</text>
 <text class="foot" x="40" y="625">Rainfall requires an external source. Sensor moisture is not atmospheric humidity. Confirm UART voltage translation in the actual wiring.</text>
 </svg>
+
+
 
