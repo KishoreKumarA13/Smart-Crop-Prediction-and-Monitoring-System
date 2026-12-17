@@ -14,10 +14,11 @@
 <path class="line" d="M465 235 H507"/><text class="tag" x="467" y="215">TTL serial</text>
 <path class="line" d="M705 235 H747"/><text class="tag" x="708" y="215">UART</text>
 <path class="line" d="M945 235 H987"/><text class="tag" x="947" y="215">Wi-Fi</text>
-<rect x="638" y="335" width="330" height="50" rx="12" fill="#fff4e8" stroke="#dc9b52"/><text class="note" x="658" y="366">UNO TX is 5 V; ESP32 RX is 3.3 V. Verify level shifting.</text>
+<rect x="620" y="325" width="370" height="70" rx="12" fill="#fff4e8" stroke="#dc9b52"/><text class="note" x="805" y="353" text-anchor="middle">UNO TX is 5 V; ESP32 RX is 3.3 V.</text><text class="note" x="805" y="376" text-anchor="middle">Verify level shifting before connecting.</text>
 <path class="branch" d="M1110 310 V420 H865 V445"/><path class="line" d="M865 420 V438"/>
 <path class="branch" d="M1110 420 H1110"/><path class="line" d="M1110 420 V438"/>
 <rect class="box" x="765" y="445" width="200" height="105"/><text class="h" x="790" y="485">Web dashboard</text><text class="tag" x="790" y="515">Screenshot only; source absent</text>
 <rect class="planned" x="1000" y="445" width="225" height="105"/><text class="h" x="1025" y="485">Crop prediction</text><text class="tag" x="1025" y="515">Planned; no model/results</text>
 <text class="foot" x="40" y="625">Rainfall requires an external source. Sensor moisture is not atmospheric humidity. Confirm UART voltage translation in the actual wiring.</text>
 </svg>
+
