@@ -1,8 +1,8 @@
 # Smart Crop Prediction and Monitoring System
 
-**Project status: Ongoing**
+**Project status: Archived**
 
-An IoT soil monitoring prototype with a planned crop prediction stage. This repository currently documents the hardware setup and system concept; it does not include firmware, dashboard source, a dataset, an ML model, or validated prediction results.
+This repository documents an IoT soil-monitoring prototype and a proposed crop-prediction stage. The project is inactive; firmware, dashboard source, dataset, ML model, and validated prediction results are not included.
 
 ## System overview
 
@@ -38,7 +38,7 @@ The repository does not include the firmware or protocol configuration needed to
 - Arduino-to-ESP32 UART baud rate, pin mapping, and level shifting
 - Firebase path/schema, update cadence, and access rules
 
-Do not commit Wi-Fi passwords, service account credentials, or other privileged secrets. Firebase database rules have not been audited as part of this repository review; verify them in the Firebase console and restrict read/write access to authorized users/devices.
+Do not commit Wi-Fi passwords, service account credentials, or other privileged secrets. The Firebase database is no longer maintained, and its access rules could not be verified. Do not rely on or connect to it as a live service.
 
 ## Current implementation evidence
 
@@ -46,15 +46,15 @@ Do not commit Wi-Fi passwords, service account credentials, or other privileged 
 |---|---|---|
 | Hardware setup | Experimental setup photo | Partial; no reproducible wiring details |
 | Sensor/Modbus reading | No sketch, register map, or sample log | Not reproducible from this repository |
-| Firebase upload | Database screenshot exists in the repo; rules are not audited | Upload not independently verified |
-| Web dashboard | Output screenshot (shown below) | Separate capture; values do not match the database screenshot |
+| Firebase upload | No live database evidence; historical screenshot removed | Rules unavailable; upload not verified |
+| Web dashboard | Historical output screenshot (shown below) | Not verified against a live database |
 | Crop prediction | No notebook, dataset, model, or evaluation | Not demonstrated |
 
-The dashboard and database captures are from different test runs and are not presented as one matching test. No model accuracy or prediction result is claimed.
+The dashboard capture is historical only and was not verified against a live database. No model accuracy or prediction result is claimed.
 
 ![Web dashboard output](images/webapp-output.png)
 
-*Dashboard capture from a separate test run; its values do not match the database screenshot.*
+*Historical dashboard capture; it is not evidence of a currently running or connected system.*
 
 ## Limitations and future work
 
@@ -62,7 +62,7 @@ The dashboard and database captures are from different test runs and are not pre
 - Add the Modbus register map, units/scaling, serial settings, and Firebase schema.
 - Reconcile the dashboard fields with sensor data; document the rainfall source and rename “Humidity” to “Soil moisture” when that is the actual input.
 - Publish the model notebook, dataset source, train/test method, evaluation metrics, and reproducible results before claiming crop prediction performance.
-- Add a matching, timestamped sensor/database/dashboard demonstration and a short video.
+- If the project is revived, add a matching, timestamped sensor/database/dashboard demonstration and a short video.
 - Explore LoRa communication, alerts, and fertilizer recommendations after the current data path is reproducible.
 
 ## Author
